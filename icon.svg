@@ -1,0 +1,13 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DSH toolkit">
+  <defs>
+    <linearGradient id="dtk_body" x1="7" y1="13" x2="29" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7D96FF"/>
+      <stop offset="0.55" stop-color="#4D6BFE"/>
+      <stop offset="1" stop-color="#2F45C9"/>
+    </linearGradient>
+  </defs>
+  <path d="M13 12.2V9.8C13 8.3 14.2 7.1 15.7 7.1h4.6c1.5 0 2.7 1.2 2.7 2.7v2.4" stroke="#4D6BFE" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="6" y="12.2" width="24" height="16.8" rx="4" fill="url(#dtk_body)"/>
+  <path d="M6 16.2c0-2.2 1.8-4 4-4h16c2.2 0 4 1.8 4 4v1.2H6v-1.2Z" fill="#fff" fill-opacity="0.3"/>
+  <rect x="15.6" y="16.6" width="4.8" height="4.6" rx="1.5" fill="#fff" fill-opacity="0.94"/>
+</svg>
