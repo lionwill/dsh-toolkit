@@ -1,19 +1,32 @@
 # dsh-toolkit bundle patch.
 #
-# 一个包只插一行：Host 半边按 feature 组合（cordis-set / token-board /
-# usage-summary），Client 半边由 lib/client.js 一次注册四个功能的界面。
+# 四行 = Plugins 详情页「包含的组件」里的四个组件，每一行都可以在原位单独
+# 启用/停用（关闭某一行只会停用它自己的 Host 与 Client 半边，其余三行不受
+# 影响）。四行分别加载本包内的四个子包 packages/<name>（由根 package.json
+# 的 dependencies + bundledDependencies 随包分发）。
 #
-# 配置按小节覆盖（每节对应原插件的 config），例如把 OpenCode Go 同步切到 auto：
+# 覆盖配置时按行 id 写（与原插件同名，旧配置可直接沿用），例如把 OpenCode Go
+# 同步切到 auto：
 #
-#   - id: toolkit
-#     name: dsh-toolkit
+#   - id: cordis-set
+#     name: dsh-cordis-set
 #     config:
-#       cordisSet:
-#         mode: auto
-#         catalogCheckout: /Users/you/deepseek-harness
-#         catalogExtras: /Users/you/opencode-go.extra-models.json
+#       mode: auto
+#       catalogCheckout: /Users/you/deepseek-harness
+#       catalogExtras: /Users/you/opencode-go.extra-models.json
 #
-# 不写小节时各 feature 使用自己的默认值（cordis-set 默认 dry-run）。
+# 不写覆盖时各组件使用自己的默认值（cordis-set 默认 dry-run）。
 - insert:
-    - id: toolkit
-      name: dsh-toolkit
+    - id: thinking-brain
+      name: dsh-plugin-thinking-brain
+    - id: token-board
+      name: dsh-token-board
+      inject: [webServer]
+    - id: usage-summary
+      name: dsh-usage-summary
+      inject: [webServer, credentials, sessions]
+    - id: cordis-set
+      name: dsh-cordis-set
+      inject: [credentials, settings]
+      config:
+        mode: dry-run

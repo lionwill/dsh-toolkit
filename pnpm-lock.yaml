@@ -1,0 +1,50 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-cordis-set:
+        specifier: file:./packages/cordis-set
+        version: file:packages/cordis-set
+      dsh-plugin-thinking-brain:
+        specifier: file:./packages/thinking-brain
+        version: file:packages/thinking-brain
+      dsh-token-board:
+        specifier: file:./packages/token-board
+        version: file:packages/token-board
+      dsh-usage-summary:
+        specifier: file:./packages/usage-summary
+        version: file:packages/usage-summary
+
+packages:
+
+  dsh-cordis-set@file:packages/cordis-set:
+    resolution: {directory: packages/cordis-set, type: directory}
+    engines: {dsh: '>=0.2.2-rc.5', node: '>=20'}
+
+  dsh-plugin-thinking-brain@file:packages/thinking-brain:
+    resolution: {directory: packages/thinking-brain, type: directory}
+    engines: {dsh: '>=0.2.2-rc.5', node: '>=20'}
+
+  dsh-token-board@file:packages/token-board:
+    resolution: {directory: packages/token-board, type: directory}
+    engines: {dsh: '>=0.2.2-rc.5', node: '>=20'}
+
+  dsh-usage-summary@file:packages/usage-summary:
+    resolution: {directory: packages/usage-summary, type: directory}
+    engines: {dsh: '>=0.2.2-rc.5', node: '>=20'}
+
+snapshots:
+
+  dsh-cordis-set@file:packages/cordis-set: {}
+
+  dsh-plugin-thinking-brain@file:packages/thinking-brain: {}
+
+  dsh-token-board@file:packages/token-board: {}
+
+  dsh-usage-summary@file:packages/usage-summary: {}

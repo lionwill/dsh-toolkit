@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH toolkit",
-    "description": "Four personal utilities in one bundle: the thinking-effort brain slider in the composer, the token board (sidebar activity, session throughput, usage-stats panel), the usage-summary capsule (DeepSeek official or OpenCode Go plan), and the OpenCode Go model/limit sync settings page. Install and upgrade one plugin; configure per section as cordisSet / tokenBoard / usageSummary."
+    "description": "One bundle with four personal utilities: the thinking-effort brain slider in the composer, the token board (sidebar activity, session throughput, usage-stats panel), the usage-summary capsule (DeepSeek official or OpenCode Go plan), and the OpenCode Go model/limit sync settings page. Install and upgrade one bundle; each of the four components can be enabled or disabled on its own from the bundle detail page."
   }
 }

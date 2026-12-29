@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH 工具箱",
-    "description": "一个包集成四个本机功能：输入框的思考强度大脑滑块、Token 看板（侧边栏活动、会话吞吐、用量统计面板）、用量汇总状态栏胶囊（DeepSeek 官方 / OpenCode Go 套餐）、以及 OpenCode Go 模型清单与额度同步的设置页。安装或升级只需操作这一个插件；配置按 cordisSet / tokenBoard / usageSummary 分小节覆盖。"
+    "description": "一个 bundle 收录四个本机功能：输入框的思考强度大脑滑块、Token 看板（侧边栏活动、会话吞吐、用量统计面板）、用量汇总状态栏胶囊（DeepSeek 官方 / OpenCode Go 套餐）、以及 OpenCode Go 模型清单与额度同步的设置页。安装或升级只需操作这一个 bundle；四个组件在详情页「包含的组件」里各自独立开关。"
   }
 }

@@ -72,7 +72,30 @@ export function apply(ctx, rawConfig = {}) {
     })
   }
 
-  ctx.effect(() => {
+  // DSH 的 HMR 事务用 AsyncLocalStorage 标记；运行中启用本插件（Plugins 重开 / 重载）时，
+  // 在事务里创建的 setTimeout 会继承该标记，之后自动同步的 settings.update() 会走
+  // hmr.runExclusive 并报 "HMR transactions cannot be nested"。这里在创建定时器前退出
+  // 当前 HMR 上下文，让定时任务不再继承它；开机启动时本就不在事务里，exit 等价于直接调用。
+  // hmr.executing 是 Hmr 的运行时属性（TS private），拿不到时退回直接执行。
+  const outsideHmrContext = (fn) => {
+    let hmr
+    try {
+      hmr = typeof ctx.get === 'function' ? ctx.get('hmr') : undefined
+    } catch {
+      hmr = undefined
+    }
+    const als = hmr === null || hmr === undefined ? undefined : hmr.executing
+    if (als !== null && als !== undefined && typeof als.exit === 'function') {
+      try {
+        return als.exit(fn)
+      } catch {
+        /* fall through to a plain call */
+      }
+    }
+    return fn()
+  }
+
+  ctx.effect(() => outsideHmrContext(() => {
     const first = setTimeout(run, config.startupDelayMs)
     const timer = config.intervalMs > 0 ? setInterval(run, config.intervalMs) : undefined
 
@@ -97,7 +120,7 @@ export function apply(ctx, rawConfig = {}) {
       if (timer !== undefined) clearInterval(timer)
       watcher?.close()
     }
-  })
+  }), 'cordis-set: timer + trigger watcher')
 
   // The settings page's button and status line. Optional: a profile without a
   // web server still gets the timer and the touch trigger.

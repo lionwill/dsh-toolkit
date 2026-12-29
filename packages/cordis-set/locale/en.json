@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "OpenCode Go sync",
+    "description": "Keeps the OpenCode Go model list in sync with the live gateway and the published usage-limit table, labels each model with its relative discount, and adds an 'OpenCode Go sync' settings page showing the last run with a manual sync button. Deterministic; no model is called."
+  }
+}

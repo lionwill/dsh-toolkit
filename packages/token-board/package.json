@@ -1,0 +1,39 @@
+{
+  "name": "dsh-token-board",
+  "version": "1.0.0",
+  "description": "DSH Web token board: animated activity summary above the account row, per-agent tok/s on session hover cards, this session's throughput in the conversation header, and a full Chinese usage-stats dashboard (heatmap, insights, skills, model share) opened from the footer row.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/usage.js",
+    "lib/client.js",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "token", "tokens-per-second", "tps", "throughput", "activity", "board"],
+  "author": "lionwill",
+  "license": "MIT",
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

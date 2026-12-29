@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Usage summary",
+    "description": "Status-bar capsule and popover under the composer: shows DeepSeek official tokens/cost/balance or the OpenCode Go plan windows plus this session's Go tokens, following the current session's channel. Historical sessions are indexed in the background; colour thresholds are configurable from the panel."
+  }
+}

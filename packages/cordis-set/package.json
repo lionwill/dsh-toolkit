@@ -1,0 +1,34 @@
+{
+  "name": "dsh-cordis-set",
+  "version": "1.0.0",
+  "description": "DSH host plugin: keeps the OpenCode Go model list in sync with the live gateway and its published per-plan monthly allowances, labels each model with its relative discount, and ships a settings page with a manual \"sync now\" button. Deterministic — no LLM in the loop.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "opencode-go", "cordis", "sync", "models"],
+  "author": "lionwill",
+  "license": "MIT",
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

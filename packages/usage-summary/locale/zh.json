@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "用量汇总",
+    "description": "输入框下方的状态栏胶囊 + 展开面板：按当前会话渠道显示 DeepSeek 官方 token/花费/余额，或 OpenCode Go 套餐三窗口与本会话 Go token；历史会话后台索引，颜色阈值可在面板 ⚙ 里自设。"
+  }
+}

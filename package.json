@@ -1,18 +1,10 @@
 {
   "name": "dsh-toolkit",
   "version": "1.0.0",
-  "description": "DeepSeek Harness 工具箱合包：思考强度大脑滑块、Token 看板、用量汇总、OpenCode Go 模型同步。一个包、一次安装、一次升级。",
+  "description": "DeepSeek Harness 工具箱 bundle：一个仓库、一次安装，四个可分别启用的插件——思考强度大脑滑块、Token 看板、用量汇总、OpenCode Go 模型同步。",
   "type": "module",
-  "main": "lib/index.js",
-  "exports": {
-    ".": "./lib/index.js",
-    "./client": "./lib/client.js",
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg",
-    "./package.json": "./package.json"
-  },
   "files": [
-    "lib/",
+    "packages/",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
@@ -28,7 +20,7 @@
   },
   "keywords": [
     "dsh",
-    "dsh-plugin",
+    "dsh-bundle",
     "deepseek-harness",
     "toolkit",
     "thinking-effort",
@@ -47,25 +39,21 @@
   "bugs": {
     "url": "https://github.com/lionwill/dsh-toolkit/issues"
   },
-  "scripts": {
-    "build:client": "node lib/build-client.mjs"
+  "dependencies": {
+    "dsh-plugin-thinking-brain": "file:./packages/thinking-brain",
+    "dsh-token-board": "file:./packages/token-board",
+    "dsh-usage-summary": "file:./packages/usage-summary",
+    "dsh-cordis-set": "file:./packages/cordis-set"
   },
+  "bundledDependencies": [
+    "dsh-plugin-thinking-brain",
+    "dsh-token-board",
+    "dsh-usage-summary",
+    "dsh-cordis-set"
+  ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "immediately": true,
-      "inject": [
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-layout",
-        "@deepseek-ai/dsh-client-ui-model-selection",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-workspace"
-      ]
     }
   }
 }
